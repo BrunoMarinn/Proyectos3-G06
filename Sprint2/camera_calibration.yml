@@ -1,0 +1,18 @@
+%YAML 1.2
+---
+
+#camera matrix contiene 9 numeros que ayudan a encontrar el centro de la imagen y la 
+#distancia focal de esta.
+#el siguiente bloque nos dice que tan curvada está la imagen hacia los lados.
+
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1393.1326083168447, 0., 640., 0., 1683.2757451001985, 360.,
+       0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -0.51984495230438832, 0.24198639320546547, 0., 0., 0. ]
