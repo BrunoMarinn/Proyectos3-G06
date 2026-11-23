@@ -1,0 +1,10 @@
+# Carpetas generadas por colcon build
+build/
+install/
+log/
+
+# Caché de Python y archivos temporales
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
