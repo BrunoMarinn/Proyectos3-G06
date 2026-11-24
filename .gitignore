@@ -1,0 +1,13 @@
+# Generado por colcon en cada sprint
+**/build/
+**/install/
+**/log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+
+# Imágenes de calibración descomprimidas (se versiona el .zip)
+Sprint2/src/*/data/Imagenes_calibracion/

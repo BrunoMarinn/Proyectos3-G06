@@ -4,7 +4,7 @@ Proyecto de percepción ArUco y navegación en ROS 2 Humble, Gazebo y Nav2.
 
 Compilación
 
-cd ~/ros2_ws
+cd Sprint3
 colcon build --packages-select g06_prii3_nav_turtlebot g06_prii3_nav_jetbot
 source install/setup.bash
 export TURTLEBOT3_MODEL=waffle_pi
