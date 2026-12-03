@@ -1,3 +1,4 @@
+import math
 import rclpy
 from rclpy.node import Node
 from rclpy.action import ActionClient
@@ -12,12 +13,13 @@ class ArucoTour(Node):
         super().__init__('aruco_tour')
         self.client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
 
-    def ir_a(self, x, y):
+    def ir_a(self, x, y, yaw):
         goal = NavigateToPose.Goal()
         goal.pose.header.frame_id = 'map'
         goal.pose.pose.position.x = x
         goal.pose.pose.position.y = y
-        goal.pose.pose.orientation.w = 1.0
+        goal.pose.pose.orientation.z = math.sin(yaw / 2)
+        goal.pose.pose.orientation.w = math.cos(yaw / 2)
 
         self.client.wait_for_server()
         future = self.client.send_goal_async(goal)
@@ -34,6 +36,9 @@ class ArucoTour(Node):
 
 rclpy.init()
 nodo = ArucoTour()
+x_ant, y_ant = 1.5, 1.0  # el robot empieza en el centro
 for x, y in PUNTOS:
-    nodo.ir_a(x, y)
+    yaw = math.atan2(y - y_ant, x - x_ant)  # direccion del tramo
+    nodo.ir_a(x, y, yaw)
+    x_ant, y_ant = x, y
 rclpy.shutdown()
