@@ -9,7 +9,7 @@ from geometry_msgs.msg import Twist
 # Robot real: lee las detecciones de la camara cenital del laboratorio
 # (topic /overhead_camera/estado, JSON con x, y en metros y yaw en rad)
 
-ROBOT_ID = 56
+ROBOT_ID = 51
 RUTA = ['22', '20', '21', '23', 'centro']  # orden de los ArUco y vuelta al centro
 CENTRO = (1.5, 1.0)                        # centro del tablero (m)
 CMD_VEL = '/robot6/cmd_vel'                # namespace de nuestro grupo

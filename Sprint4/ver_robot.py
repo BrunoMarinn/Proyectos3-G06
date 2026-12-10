@@ -7,7 +7,7 @@ from std_msgs.msg import String
 # Muestra la posicion de nuestro robot segun la camara del laboratorio
 # (para las fases 1 y 2 con el robot real)
 
-ROBOT_ID = 56
+ROBOT_ID = 51
 
 
 class VerRobot(Node):
