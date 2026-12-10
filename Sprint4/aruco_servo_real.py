@@ -14,7 +14,9 @@ RUTA = ['22', '20', '21', '23', 'centro']  # orden de los ArUco y vuelta al cent
 CENTRO = (1.5, 1.0)                        # centro del tablero (m)
 CMD_VEL = '/robot6/cmd_vel'                # namespace de nuestro grupo
 
-OFFSET_FRENTE = 0.0  # Fase 1: ArUco alineado con el frente (mirando al azul la camara mide yaw 0)
+# Fase 1 automatica: al arrancar, el robot SIEMPRE mira al amarillo (azul = yaw 0)
+YAW_INICIAL = math.pi  # yaw real del robot al arrancar
+N_CALIB = 10           # detecciones que se promedian para calibrar
 FACTOR_GIRO = 1      # Fase 2: PENDIENTE de comprobar con el robot real
 
 # Control
@@ -54,6 +56,8 @@ class ArucoServoReal(Node):
         self.estado = 'girar'    # 'girar' o 'avanzar'
         self.pausa_hasta = 0.0
         self.terminado = False
+        self.offset = None       # OFFSET_FRENTE, se calcula al arrancar
+        self.calib = []          # yaw medidos para calibrar
         self.t0 = time.time()
         self.log = open('error_m.csv', 'w')
         self.log.write('t,objetivo,error_m\n')
@@ -70,7 +74,20 @@ class ArucoServoReal(Node):
             if d['id'] == ROBOT_ID:
                 self.robot = (d['x'], d['y'], d['yaw'])
                 self.t_robot = time.time()
-                self.control()  # decidir solo cuando llega una deteccion nueva
+                if self.offset is None:
+                    self.calibrar(d['yaw'])
+                else:
+                    self.control()  # decidir solo cuando llega una deteccion nueva
+
+    def calibrar(self, yaw):
+        self.calib.append(yaw)
+        if len(self.calib) < N_CALIB:
+            return
+        # media de angulos con sin/cos (la media normal falla cerca de +-pi)
+        s = sum(math.sin(a) for a in self.calib)
+        c = sum(math.cos(a) for a in self.calib)
+        self.offset = normalizar(YAW_INICIAL - math.atan2(s, c))
+        print(f'Calibrado: OFFSET_FRENTE = {self.offset:+.2f} rad')
 
     def parar_y_esperar(self):
         self.pub.publish(Twist())
@@ -96,7 +113,7 @@ class ArucoServoReal(Node):
         # Error de posicion (m) y de rumbo (rad)
         ex, ey = ox - rx, oy - ry
         dist = math.hypot(ex, ey)
-        err_rumbo = normalizar(math.atan2(ey, ex) - (ryaw + OFFSET_FRENTE))
+        err_rumbo = normalizar(math.atan2(ey, ex) - (ryaw + self.offset))
         self.log.write(f'{time.time() - self.t0:.2f},{nombre},{dist:.3f}\n')
 
         if dist < UMBRAL:
