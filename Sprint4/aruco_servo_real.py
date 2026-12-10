@@ -14,7 +14,7 @@ RUTA = ['22', '20', '21', '23', 'centro']  # orden de los ArUco y vuelta al cent
 CENTRO = (1.5, 1.0)                        # centro del tablero (m)
 CMD_VEL = '/robot6/cmd_vel'                # namespace de nuestro grupo
 
-OFFSET_FRENTE = 0.0  # Fase 1: PENDIENTE de calibrar con el robot real
+OFFSET_FRENTE = 0.0  # Fase 1: ArUco alineado con el frente (mirando al azul la camara mide yaw 0)
 FACTOR_GIRO = 1      # Fase 2: PENDIENTE de comprobar con el robot real
 
 # Control
