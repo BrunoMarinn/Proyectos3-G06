@@ -6,73 +6,70 @@ from rclpy.node import Node
 from std_msgs.msg import String
 from geometry_msgs.msg import Twist
 
-# Robot real. Al arrancar: CALIBRAR (el robot en el centro mirando al lado amarillo).
-# Despues, para cada ArUco de la mesa:
-#   1. GIRAR hasta apuntar al ArUco (y parar a comprobar que apunta bien)
-#   2. AVANZAR recto
-#   3. PARAR cuando la camara ve el ArUco del robot encima del ArUco de la mesa
+# Robot real. Arranca en el centro mirando al lado amarillo.
+#   0. CALIBRAR: quieto, calcula como esta girado el ArUco sobre el robot
+#   Para cada ArUco de la mesa:
+#   1. GIRAR hasta apuntar al ArUco
+#   2. AVANZAR hacia el ArUco
+#   3. PARAR cuando la camara ve el ArUco del robot encima del de la mesa
 
 ROBOT_ID = 54
 RUTA = ['22', '20', '21', '23', 'centro']
-CENTRO = (1.5, 1.0)              # centro del tablero (m)
+CENTRO = (1.5, 1.0)              # centro del tablero (m), no tiene ArUco
 CMD_VEL = '/robot6/cmd_vel'
+FACTOR_GIRO = 1                  # comprobado: con angular.z > 0 el yaw sube
 
-YAW_INICIAL = math.pi  # al arrancar el robot SIEMPRE mira al lado amarillo (azul = 0)
-N_CALIB = 10           # medidas que se promedian para calibrar
-FACTOR_GIRO = 1       # comprobado: con angular.z > 0 el yaw sube
+YAW_INICIAL = math.pi  # al arrancar mira al amarillo (azul = 0)
+N_CALIB = 10           # medidas para calibrar
 
-W_MAX = 0.4       # rad/s: girar cuando falta mucho
-W_MIN = 0.2       # rad/s: girar cuando casi apunta (por debajo el JetBot no gira)
-ESPERA = 0.5      # s: al apuntar, parar y comprobar con una imagen nueva
-V = 0.08          # m/s al avanzar
-ALINEADO = 0.08   # rad: ya apunta al ArUco
-DESVIADO = 0.25   # rad: avanzando, si se tuerce mas que esto para y vuelve a apuntar
-K_RUMBO = 0.8     # correccion suave del rumbo mientras avanza
-UMBRAL = 0.05     # m: llegada al centro (no tiene ArUco en la mesa)
+W_MIN = 0.3       # rad/s: giro minimo (con menos el JetBot casi no gira)
+W_MAX = 0.5       # rad/s
+V = 0.08          # m/s
+K_RUMBO = 0.8     # correccion suave del rumbo al avanzar
+ALINEADO = 0.08   # rad: ya apunta
+DESVIADO = 0.30   # rad: avanzando, si se tuerce mas vuelve a girar
+UMBRAL = 0.05     # m: llegada al centro
 
 
 def normalizar(a):
     return math.atan2(math.sin(a), math.cos(a))
 
 
-def centro_px(esquinas):
-    return (sum(p[0] for p in esquinas) / 4, sum(p[1] for p in esquinas) / 4)
+def centro_px(esq):
+    return (sum(p[0] for p in esq) / 4, sum(p[1] for p in esq) / 4)
 
 
 class ArucoServoReal(Node):
     def __init__(self):
         super().__init__('aruco_servo_real')
         self.pub = self.create_publisher(Twist, CMD_VEL, 10)
-        self.objetivos = None    # posicion (x, y) en metros de cada ArUco de la mesa
-        self.mesa_px = {}        # centro y lado en pixeles de cada ArUco de la mesa
+        self.mesa = {'centro': (CENTRO, None, 0)}  # nombre -> ((x, y) m, centro px, lado px)
         self.paso = 0
-        self.estado = 'girar'    # 'girar', 'comprobar' o 'avanzar'
-        self.pausa_hasta = 0.0
+        self.estado = 'girar'
+        self.offset = None
+        self.calib = []
         self.cmd = Twist()
         self.t_robot = 0.0
         self.terminado = False
-        self.offset = None       # frente del robot respecto al ArUco, se calcula al arrancar
-        self.calib = []          # yaw medidos durante la calibracion
-
-        # cola de 1: usar siempre la ultima imagen de la camara
         self.create_subscription(String, '/overhead_camera/estado', self.cb_estado, 1)
         self.create_timer(0.05, self.publicar)
 
     def cb_estado(self, msg):
         datos = json.loads(msg.data)
-        if self.objetivos is None:
-            self.objetivos = {k: tuple(v) for k, v in datos['tablero'].items()}
-            self.objetivos['centro'] = CENTRO
-
         robot = None
         for d in datos['detecciones']:
-            c = d['esquinas']
-            if str(d['id']) in self.objetivos:
-                # se guarda la ultima vez que se vio: cuando el robot lo tape, seguimos sabiendo donde esta
-                lado = math.dist(c[0], c[1])
-                self.mesa_px[str(d['id'])] = (centro_px(c), lado)
             if d['id'] == ROBOT_ID:
                 robot = d
+            elif str(d['id']) in RUTA:
+                # ArUco de la mesa tal y como lo ve la camara.
+                # Se guarda: cuando el robot lo tape, seguimos sabiendo donde esta.
+                esq = d['esquinas']
+                self.mesa[str(d['id'])] = ((d['x'], d['y']), centro_px(esq),
+                                           math.dist(esq[0], esq[1]))
+        # si un ArUco de la mesa aun no se ha visto, usar la posicion del tablero
+        for k, v in datos['tablero'].items():
+            if k not in self.mesa:
+                self.mesa[k] = (tuple(v), None, 0)
         if robot is not None:
             self.t_robot = time.time()
             self.control(robot)
@@ -82,38 +79,34 @@ class ArucoServoReal(Node):
             self.cmd = Twist()
         self.pub.publish(self.cmd)
 
-    def encima(self, nombre, robot):
-        if nombre not in self.mesa_px:  # el centro no tiene ArUco: se mira en metros
-            ox, oy = self.objetivos[nombre]
-            return math.hypot(ox - robot['x'], oy - robot['y']) < UMBRAL
-        (mx, my), lado = self.mesa_px[nombre]
-        rx, ry = centro_px(robot['esquinas'])
-        return math.hypot(mx - rx, my - ry) < lado / 2  # centro del robot dentro del ArUco
-
-    def calibrar(self, yaw):
-        self.calib.append(yaw)
-        if len(self.calib) < N_CALIB:
-            return
-        # media de angulos con sin/cos (la media normal falla cerca de +-pi)
-        s = sum(math.sin(a) for a in self.calib)
-        c = sum(math.cos(a) for a in self.calib)
-        self.offset = normalizar(YAW_INICIAL - math.atan2(s, c))
-        print(f'Calibrado: offset = {self.offset:+.2f} rad. Empiezo la ruta')
-
     def control(self, robot):
         if self.terminado:
             return
-        if self.offset is None:  # 0. Calibrar, quieto
-            self.calibrar(robot['yaw'])
-            return
-        nombre = RUTA[self.paso]
-        ox, oy = self.objetivos[nombre]
-        rx, ry, ryaw = robot['x'], robot['y'], robot['yaw']
-        err = normalizar(math.atan2(oy - ry, ox - rx) - (ryaw + self.offset))
         self.cmd = Twist()  # por defecto, parado
 
-        # 3. Parar: el ArUco del robot esta encima del ArUco de la mesa
-        if self.encima(nombre, robot):
+        # 0. Calibrar
+        if self.offset is None:
+            self.calib.append(robot['yaw'])
+            if len(self.calib) == N_CALIB:
+                s = sum(math.sin(a) for a in self.calib)
+                c = sum(math.cos(a) for a in self.calib)
+                self.offset = normalizar(YAW_INICIAL - math.atan2(s, c))
+                print(f'Calibrado: offset = {self.offset:+.2f} rad')
+            return
+
+        nombre = RUTA[self.paso]
+        (ox, oy), obj_px, lado = self.mesa[nombre]
+        rx, ry = robot['x'], robot['y']
+        dist = math.hypot(ox - rx, oy - ry)
+        err = normalizar(math.atan2(oy - ry, ox - rx) - (robot['yaw'] + self.offset))
+
+        # 3. Parar si el ArUco del robot esta encima del de la mesa
+        if obj_px is not None:
+            rpx = centro_px(robot['esquinas'])
+            llegado = math.dist(rpx, obj_px) < lado / 2
+        else:
+            llegado = dist < UMBRAL
+        if llegado:
             print(f'{nombre} alcanzado')
             self.paso += 1
             self.estado = 'girar'
@@ -122,38 +115,25 @@ class ArucoServoReal(Node):
                 self.terminado = True
             return
 
-        # 1. Girar hasta apuntar: mas despacio cuanto menos falta
+        # 1. Girar
         if self.estado == 'girar':
             if abs(err) < ALINEADO:
-                self.estado = 'comprobar'
-                self.pausa_hasta = time.time() + ESPERA
+                self.estado = 'avanzar'
+                print(f'-> {nombre}: apuntando, avanzo')
                 return
             w = max(W_MIN, min(W_MAX, abs(err)))
             self.cmd.angular.z = FACTOR_GIRO * math.copysign(w, err)
 
-        # 1b. Parado: comprobar con una imagen nueva que sigue apuntando
-        elif self.estado == 'comprobar':
-            if time.time() < self.pausa_hasta:
-                return
-            if abs(err) < ALINEADO:
-                self.estado = 'avanzar'
-                print(f'-> {nombre}: apuntando ({err:+.2f} rad), avanzo')
-            else:
-                self.estado = 'girar'
-                print(f'-> {nombre}: me he pasado girando ({err:+.2f} rad), corrijo')
-            return
-
-        # 2. Avanzar recto (si se ha pasado o desviado mucho, vuelve a girar)
+        # 2. Avanzar
         else:
-            dist = math.hypot(ox - rx, oy - ry)
             if abs(err) > math.pi / 2 or (abs(err) > DESVIADO and dist > 0.15):
                 self.estado = 'girar'
-                print(f'-> {nombre}: torcido ({err:+.2f} rad), vuelvo a apuntar')
+                print(f'-> {nombre}: torcido, vuelvo a girar')
                 return
             self.cmd.linear.x = V
-            self.cmd.angular.z = FACTOR_GIRO * K_RUMBO * err  # pequena correccion para ir derecho al ArUco
+            self.cmd.angular.z = FACTOR_GIRO * K_RUMBO * err
 
-        print(f'-> {nombre} [{self.estado}] rumbo {err:+.2f} rad')
+        print(f'-> {nombre} [{self.estado}] faltan {dist * 100:.0f} cm, rumbo {err:+.2f} rad')
 
 
 rclpy.init()
