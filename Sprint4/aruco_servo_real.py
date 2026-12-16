@@ -8,7 +8,7 @@ from geometry_msgs.msg import Twist
 
 # Robot real. Al arrancar: CALIBRAR (el robot en el centro mirando al lado amarillo).
 # Despues, para cada ArUco de la mesa:
-#   1. GIRAR hasta apuntar al ArUco
+#   1. GIRAR hasta apuntar al ArUco (y parar a comprobar que apunta bien)
 #   2. AVANZAR recto
 #   3. PARAR cuando la camara ve el ArUco del robot encima del ArUco de la mesa
 
@@ -21,9 +21,12 @@ YAW_INICIAL = math.pi  # al arrancar el robot SIEMPRE mira al lado amarillo (azu
 N_CALIB = 10           # medidas que se promedian para calibrar
 FACTOR_GIRO = 1       # comprobado: con angular.z > 0 el yaw sube
 
-W = 0.3           # rad/s al girar
+W_MAX = 0.4       # rad/s: girar cuando falta mucho
+W_MIN = 0.2       # rad/s: girar cuando casi apunta (por debajo el JetBot no gira)
+ESPERA = 0.5      # s: al apuntar, parar y comprobar con una imagen nueva
 V = 0.08          # m/s al avanzar
-ALINEADO = 0.10   # rad: ya apunta al ArUco
+ALINEADO = 0.08   # rad: ya apunta al ArUco
+DESVIADO = 0.25   # rad: avanzando, si se tuerce mas que esto para y vuelve a apuntar
 K_RUMBO = 0.8     # correccion suave del rumbo mientras avanza
 UMBRAL = 0.05     # m: llegada al centro (no tiene ArUco en la mesa)
 
@@ -43,7 +46,8 @@ class ArucoServoReal(Node):
         self.objetivos = None    # posicion (x, y) en metros de cada ArUco de la mesa
         self.mesa_px = {}        # centro y lado en pixeles de cada ArUco de la mesa
         self.paso = 0
-        self.estado = 'girar'
+        self.estado = 'girar'    # 'girar', 'comprobar' o 'avanzar'
+        self.pausa_hasta = 0.0
         self.cmd = Twist()
         self.t_robot = 0.0
         self.terminado = False
@@ -118,19 +122,33 @@ class ArucoServoReal(Node):
                 self.terminado = True
             return
 
-        # 1. Girar hasta apuntar
+        # 1. Girar hasta apuntar: mas despacio cuanto menos falta
         if self.estado == 'girar':
             if abs(err) < ALINEADO:
-                self.estado = 'avanzar'
-                print(f'-> {nombre}: apuntando, avanzo')
+                self.estado = 'comprobar'
+                self.pausa_hasta = time.time() + ESPERA
                 return
-            self.cmd.angular.z = FACTOR_GIRO * math.copysign(W, err)
+            w = max(W_MIN, min(W_MAX, abs(err)))
+            self.cmd.angular.z = FACTOR_GIRO * math.copysign(w, err)
+
+        # 1b. Parado: comprobar con una imagen nueva que sigue apuntando
+        elif self.estado == 'comprobar':
+            if time.time() < self.pausa_hasta:
+                return
+            if abs(err) < ALINEADO:
+                self.estado = 'avanzar'
+                print(f'-> {nombre}: apuntando ({err:+.2f} rad), avanzo')
+            else:
+                self.estado = 'girar'
+                print(f'-> {nombre}: me he pasado girando ({err:+.2f} rad), corrijo')
+            return
 
         # 2. Avanzar recto (si se ha pasado o desviado mucho, vuelve a girar)
         else:
-            if abs(err) > math.pi / 2:
+            dist = math.hypot(ox - rx, oy - ry)
+            if abs(err) > math.pi / 2 or (abs(err) > DESVIADO and dist > 0.15):
                 self.estado = 'girar'
-                print(f'-> {nombre}: me he pasado, vuelvo a girar')
+                print(f'-> {nombre}: torcido ({err:+.2f} rad), vuelvo a apuntar')
                 return
             self.cmd.linear.x = V
             self.cmd.angular.z = FACTOR_GIRO * K_RUMBO * err  # pequena correccion para ir derecho al ArUco
