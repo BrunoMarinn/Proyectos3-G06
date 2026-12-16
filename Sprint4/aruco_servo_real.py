@@ -6,7 +6,8 @@ from rclpy.node import Node
 from std_msgs.msg import String
 from geometry_msgs.msg import Twist
 
-# Robot real. Para cada ArUco de la mesa:
+# Robot real. Al arrancar: CALIBRAR (el robot en el centro mirando al lado amarillo).
+# Despues, para cada ArUco de la mesa:
 #   1. GIRAR hasta apuntar al ArUco
 #   2. AVANZAR recto
 #   3. PARAR cuando la camara ve el ArUco del robot encima del ArUco de la mesa
@@ -16,7 +17,8 @@ RUTA = ['22', '20', '21', '23', 'centro']
 CENTRO = (1.5, 1.0)              # centro del tablero (m)
 CMD_VEL = '/robot6/cmd_vel'
 
-OFFSET_FRENTE = 0.04  # rad: medido mirando al amarillo
+YAW_INICIAL = math.pi  # al arrancar el robot SIEMPRE mira al lado amarillo (azul = 0)
+N_CALIB = 10           # medidas que se promedian para calibrar
 FACTOR_GIRO = 1       # comprobado: con angular.z > 0 el yaw sube
 
 W = 0.3           # rad/s al girar
@@ -45,6 +47,8 @@ class ArucoServoReal(Node):
         self.cmd = Twist()
         self.t_robot = 0.0
         self.terminado = False
+        self.offset = None       # frente del robot respecto al ArUco, se calcula al arrancar
+        self.calib = []          # yaw medidos durante la calibracion
 
         # cola de 1: usar siempre la ultima imagen de la camara
         self.create_subscription(String, '/overhead_camera/estado', self.cb_estado, 1)
@@ -82,13 +86,26 @@ class ArucoServoReal(Node):
         rx, ry = centro_px(robot['esquinas'])
         return math.hypot(mx - rx, my - ry) < lado / 2  # centro del robot dentro del ArUco
 
+    def calibrar(self, yaw):
+        self.calib.append(yaw)
+        if len(self.calib) < N_CALIB:
+            return
+        # media de angulos con sin/cos (la media normal falla cerca de +-pi)
+        s = sum(math.sin(a) for a in self.calib)
+        c = sum(math.cos(a) for a in self.calib)
+        self.offset = normalizar(YAW_INICIAL - math.atan2(s, c))
+        print(f'Calibrado: offset = {self.offset:+.2f} rad. Empiezo la ruta')
+
     def control(self, robot):
         if self.terminado:
+            return
+        if self.offset is None:  # 0. Calibrar, quieto
+            self.calibrar(robot['yaw'])
             return
         nombre = RUTA[self.paso]
         ox, oy = self.objetivos[nombre]
         rx, ry, ryaw = robot['x'], robot['y'], robot['yaw']
-        err = normalizar(math.atan2(oy - ry, ox - rx) - (ryaw + OFFSET_FRENTE))
+        err = normalizar(math.atan2(oy - ry, ox - rx) - (ryaw + self.offset))
         self.cmd = Twist()  # por defecto, parado
 
         # 3. Parar: el ArUco del robot esta encima del ArUco de la mesa
