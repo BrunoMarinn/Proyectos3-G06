@@ -3,6 +3,7 @@ import math
 import time
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
 from geometry_msgs.msg import Twist
 
@@ -45,12 +46,15 @@ class ArucoServoReal(Node):
         self.estado = 'girar'    # 'girar' o 'avanzar'
         self.cmd = Twist()       # orden actual
         self.t_robot = 0.0       # cuando se vio el robot por ultima vez
+        self.dt = 0.0            # tiempo entre las dos ultimas detecciones
         self.terminado = False
         self.t0 = time.time()
         self.log = open('error_m.csv', 'w')
         self.log.write('t,objetivo,error_m\n')
 
-        self.create_subscription(String, '/overhead_camera/estado', self.cb_estado, 10)
+        # Cola de 1 mensaje: leer siempre la deteccion mas reciente, nunca una antigua
+        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
+        self.create_subscription(String, '/overhead_camera/estado', self.cb_estado, qos)
         self.create_timer(0.05, self.publicar)  # envia la orden 20 veces por segundo
 
     def cb_estado(self, msg):
@@ -60,7 +64,9 @@ class ArucoServoReal(Node):
             self.objetivos['centro'] = CENTRO
         for d in datos['detecciones']:
             if d['id'] == ROBOT_ID:
-                self.t_robot = time.time()
+                ahora = time.time()
+                self.dt = ahora - self.t_robot  # tiempo desde la deteccion anterior
+                self.t_robot = ahora
                 self.control(d['x'], d['y'], d['yaw'])
 
     def publicar(self):
@@ -106,7 +112,8 @@ class ArucoServoReal(Node):
                 return
             self.cmd.linear.x = V_RAPIDO if dist > CERCA else V_LENTO
 
-        print(f'-> {nombre} [{self.estado}]: faltan {dist * 100:.0f} cm, rumbo {err:+.2f} rad')
+        print(f'-> {nombre} [{self.estado}]: faltan {dist * 100:.0f} cm, rumbo {err:+.2f} rad '
+              f'(camara cada {self.dt:.2f} s)')
 
 
 rclpy.init()
