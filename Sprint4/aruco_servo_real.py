@@ -9,8 +9,10 @@ from geometry_msgs.msg import Twist
 # Robot real: lleva el robot del centro a los ArUco 22, 20, 21, 23 y vuelve al centro,
 # usando la camara cenital del laboratorio (/overhead_camera/estado, JSON en metros).
 #
-# Control continuo: con cada deteccion de la camara se recalcula a la vez la
-# velocidad de avance y la de giro. Frena al acercarse al objetivo.
+# Para cada objetivo:
+#   1. GIRAR en el sitio hasta apuntar al objetivo
+#   2. AVANZAR recto hasta llegar (si se desvia mucho, vuelve a girar)
+#   3. PARAR y pasar al siguiente objetivo
 
 ROBOT_ID = 54
 RUTA = ['22', '20', '21', '23', 'centro']
@@ -20,12 +22,13 @@ CMD_VEL = '/robot6/cmd_vel'      # namespace de nuestro grupo
 OFFSET_FRENTE = 0.04  # rad: medido mirando al amarillo (yaw 3.10 -> pi - 3.10)
 FACTOR_GIRO = 1       # comprobado: con angular.z > 0 el yaw sube
 
-V_MAX = 0.12      # m/s
-FRENAR = 0.25     # m: a menos de esta distancia empieza a frenar
-K_W = 1.2         # ganancia de giro (rad/s por rad de error)
-W_MAX = 0.8       # rad/s
-W_MIN = 0.25      # rad/s: girando parado, por debajo el JetBot no se mueve
-GIRO_PURO = 0.6   # rad: con mas error que esto gira sin avanzar
+W_RAPIDO = 0.5    # rad/s: girar cuando falta mucho
+W_LENTO = 0.25    # rad/s: girar cuando ya casi apunta (para no pasarse)
+V_RAPIDO = 0.12   # m/s: avanzar cuando esta lejos
+V_LENTO = 0.05    # m/s: avanzar cuando esta cerca (para no pasarse)
+CERCA = 0.20      # m: a partir de aqui va lento
+ALINEADO = 0.10   # rad: ya apunta al objetivo
+DESVIADO = 0.35   # rad: avanzando, si se desvia mas que esto vuelve a girar
 UMBRAL = 0.05     # m: objetivo alcanzado
 
 
@@ -39,7 +42,8 @@ class ArucoServoReal(Node):
         self.pub = self.create_publisher(Twist, CMD_VEL, 10)
         self.objetivos = None    # posiciones (x, y) de los ArUco del tablero
         self.paso = 0            # indice dentro de RUTA
-        self.cmd = Twist()       # ultima orden calculada
+        self.estado = 'girar'    # 'girar' o 'avanzar'
+        self.cmd = Twist()       # orden actual
         self.t_robot = 0.0       # cuando se vio el robot por ultima vez
         self.terminado = False
         self.t0 = time.time()
@@ -72,32 +76,37 @@ class ArucoServoReal(Node):
         dist = math.hypot(ox - rx, oy - ry)
         err = normalizar(math.atan2(oy - ry, ox - rx) - (ryaw + OFFSET_FRENTE))
         self.log.write(f'{time.time() - self.t0:.2f},{nombre},{dist:.3f}\n')
+        self.cmd = Twist()  # por defecto, parado
 
+        # 3. Llegada
         if dist < UMBRAL:
-            self.cmd = Twist()
             print(f'{nombre} alcanzado (error {dist * 100:.1f} cm)')
             self.paso += 1
+            self.estado = 'girar'
             if self.paso == len(RUTA):
                 print('Ruta completada')
                 self.terminado = True
             return
 
-        # Giro proporcional al error de rumbo
-        w = max(-W_MAX, min(W_MAX, K_W * err))
+        # 1. Girar hasta apuntar
+        if self.estado == 'girar':
+            if abs(err) < ALINEADO:
+                self.estado = 'avanzar'
+                print(f'-> {nombre}: apuntando, avanzo')
+                return
+            w = W_RAPIDO if abs(err) > 0.5 else W_LENTO
+            self.cmd.angular.z = FACTOR_GIRO * math.copysign(w, err)
 
-        # Avance: frena cerca del objetivo y cuando no esta encarado
-        if abs(err) > GIRO_PURO:
-            v = 0.0
-            if abs(w) < W_MIN:
-                w = math.copysign(W_MIN, err)
+        # 2. Avanzar recto
         else:
-            v = V_MAX * min(1.0, dist / FRENAR) * math.cos(err)
+            # desviado (o se ha pasado del objetivo): parar y volver a girar
+            if abs(err) > DESVIADO and dist > 0.10 or abs(err) > math.pi / 2:
+                self.estado = 'girar'
+                print(f'-> {nombre}: desviado, vuelvo a girar')
+                return
+            self.cmd.linear.x = V_RAPIDO if dist > CERCA else V_LENTO
 
-        self.cmd = Twist()
-        self.cmd.linear.x = v
-        self.cmd.angular.z = FACTOR_GIRO * w
-        print(f'-> {nombre}: faltan {dist * 100:.0f} cm, rumbo {err:+.2f} rad, '
-              f'v={v:.2f} w={w:+.2f}')
+        print(f'-> {nombre} [{self.estado}]: faltan {dist * 100:.0f} cm, rumbo {err:+.2f} rad')
 
 
 rclpy.init()
