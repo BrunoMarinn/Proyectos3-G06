@@ -23,7 +23,7 @@ N_TAPADO = 2           # detecciones seguidas sin ver el ArUco de la mesa = tapa
 
 W_MIN = 0.3       # rad/s: giro minimo (con menos el JetBot casi no gira)
 W_MAX = 0.5       # rad/s
-V = 0.16          # m/s
+V = 0.15          # m/s
 K_RUMBO = 0.8     # correccion suave del rumbo al avanzar
 ALINEADO = 0.08   # rad: ya apunta
 DESVIADO = 0.30   # rad: avanzando, si se tuerce mas vuelve a girar
