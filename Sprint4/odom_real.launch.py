@@ -63,11 +63,16 @@ def generate_launch_description():
              arguments=['--x', X0, '--y', Y0, '--yaw', YAW0,
                         '--frame-id', 'map', '--child-frame-id', 'odom']),
 
-        # 3. Nav2 dentro de /robot6 (publica en /robot6/cmd_vel)
-        TimerAction(period=8.0, actions=[IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(nav2),
-            launch_arguments={'namespace': NS, 'use_sim_time': 'false',
-                              'params_file': params, 'autostart': 'true'}.items())]),
+        # 3. Nav2 dentro de /robot6 (publica en /robot6/cmd_vel).
+        #    En Humble, navigation_launch.py no mete sus nodos en el namespace aunque se le
+        #    pase: hay que hacerlo con PushRosNamespace (como en el bringup de Nav2).
+        TimerAction(period=8.0, actions=[GroupAction([
+            PushRosNamespace(NS),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(nav2),
+                launch_arguments={'namespace': NS, 'use_sim_time': 'false',
+                                  'params_file': params, 'autostart': 'true'}.items()),
+        ])]),
 
         # 4. Ruta por los ArUco
         TimerAction(period=25.0, actions=[ExecuteProcess(
