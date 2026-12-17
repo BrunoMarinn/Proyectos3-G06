@@ -96,6 +96,6 @@ Todo lo del robot va en el namespace `/robot6` (G06): el driver escucha en `/rob
 
 ## Parámetros a revisar
 
-- `aruco_servo_real.py`: `ROBOT_ID` (ArUco de nuestro robot, ahora 54) y `FACTOR_GIRO`.
+- `aruco_servo_real.py`: `ROBOT_ID` (ArUco de nuestro robot, ahora 56) y `FACTOR_GIRO`.
 - `aruco_camara.py` / `aruco_servo.py`: `ROBOT_ID = 56` en simulación.
 - `nav2_real.yaml`: `robot_base_frame` (frame del driver del JetBot).

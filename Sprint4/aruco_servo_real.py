@@ -13,7 +13,7 @@ from geometry_msgs.msg import Twist
 #   2. AVANZAR hasta que el ArUco del robot TAPE al de la mesa (la camara deja de verlo)
 #   Al final vuelve al centro: el punto de la imagen donde estaba el robot al arrancar.
 
-ROBOT_ID = 54
+ROBOT_ID = 56
 RUTA = [22, 20, 21, 23, 'centro']
 CMD_VEL = '/robot6/cmd_vel'
 FACTOR_GIRO = 1        # comprobado: con angular.z > 0 el yaw del tablero sube
