@@ -1,0 +1,302 @@
+[INFO] [launch]: All log files can be found below /home/andreu/.ros/log/2026-12-17-17-33-31-747628-andreu-7013
+[INFO] [launch]: Default logging verbosity is set to INFO
+urdf_file_name : turtlebot3_waffle_pi.urdf
+urdf_file_name : turtlebot3_waffle_pi.urdf
+urdf_file_name : turtlebot3_waffle_pi.urdf
+[INFO] [gzserver-1]: process started with pid [7015]
+[INFO] [gzclient-2]: process started with pid [7017]
+[INFO] [robot_state_publisher-3]: process started with pid [7019]
+[INFO] [spawn_entity.py-4]: process started with pid [7021]
+[robot_state_publisher-3] [INFO] [1797525213.003455182] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1797525213.003529243] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1797525213.003534964] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-3] [INFO] [1797525213.003538491] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-3] [INFO] [1797525213.003541968] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-3] [INFO] [1797525213.003545314] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-3] [INFO] [1797525213.003548901] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-3] [INFO] [1797525213.003552267] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-3] [INFO] [1797525213.003555594] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-3] [INFO] [1797525213.003558920] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-3] [INFO] [1797525213.003562316] [robot_state_publisher]: got segment wheel_right_link
+[spawn_entity.py-4] [INFO] [1797525213.251966191] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1797525213.252230063] [spawn_entity]: Loading entity XML from file /tmp/turtlebot3_waffle_aruco_56.sdf
+[spawn_entity.py-4] [INFO] [1797525213.253146099] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1797525213.253378361] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [1;33mWarning [parser.cc:723][0m Can not find the XML attribute 'version' in sdf XML tag for model: valla. Please specify the SDF protocol supported in the model configuration file. The first sdf tag in the config file will be used 
+[spawn_entity.py-4] [INFO] [1797525213.756856418] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1797525214.655571896] [gazebo_ros_camera]: Publishing camera info to [/overhead_camera/camera_info]
+[spawn_entity.py-4] [INFO] [1797525214.813747706] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [turtlebot3_waffle_aruco]
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 7021]
+[gzserver-1] [INFO] [1797525215.042477856] [camera_driver]: Publishing camera info to [/camera/camera_info]
+[gzserver-1] [INFO] [1797525215.049690662] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[gzserver-1] [INFO] [1797525215.126614908] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1797525215.126659363] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1797525215.127290736] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1797525215.128685715] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1797525215.130197766] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1797525215.136366843] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1797525215.136384056] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[INFO] [map_server-5]: process started with pid [7322]
+[INFO] [lifecycle_manager-6]: process started with pid [7324]
+[INFO] [static_transform_publisher-7]: process started with pid [7326]
+[INFO] [controller_server-8]: process started with pid [7328]
+[INFO] [smoother_server-9]: process started with pid [7330]
+[INFO] [planner_server-10]: process started with pid [7332]
+[INFO] [behavior_server-11]: process started with pid [7334]
+[INFO] [bt_navigator-12]: process started with pid [7336]
+[INFO] [waypoint_follower-13]: process started with pid [7340]
+[INFO] [velocity_smoother-14]: process started with pid [7343]
+[INFO] [lifecycle_manager-15]: process started with pid [7355]
+[INFO] [rviz2-16]: process started with pid [7364]
+[static_transform_publisher-7] [INFO] [1797525223.378786958] [map_to_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-7] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-7] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-7] from 'map' to 'odom'
+[lifecycle_manager-6] [INFO] [1797525223.383661156] [lifecycle_manager_map]: Creating
+[lifecycle_manager-6] [INFO] [1797525223.389451441] [lifecycle_manager_map]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-15] [INFO] [1797525223.405711860] [lifecycle_manager_navigation]: Creating
+[rviz2-16] Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+[planner_server-10] [INFO] [1797525223.407028020] [planner_server]: 
+[planner_server-10] 	planner_server lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-14] [INFO] [1797525223.413407289] [velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-15] [INFO] [1797525223.414619021] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-8] [INFO] [1797525223.419273500] [controller_server]: 
+[controller_server-8] 	controller_server lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1797525223.422222696] [planner_server]: Creating
+[lifecycle_manager-6] [INFO] [1797525223.422274885] [lifecycle_manager_map]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1797525223.422317356] [lifecycle_manager_map]: [34m[1mConfiguring map_server[0m[0m
+[smoother_server-9] [INFO] [1797525223.424065391] [smoother_server]: 
+[smoother_server-9] 	smoother_server lifecycle node launched. 
+[smoother_server-9] 	Waiting on external lifecycle transitions to activate
+[smoother_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-9] [INFO] [1797525223.425532399] [smoother_server]: Creating smoother server
+[controller_server-8] [INFO] [1797525223.424910603] [controller_server]: Creating controller server
+[map_server-5] [INFO] [1797525223.426308840] [map_server]: 
+[map_server-5] 	map_server lifecycle node launched. 
+[map_server-5] 	Waiting on external lifecycle transitions to activate
+[map_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-5] [INFO] [1797525223.426450991] [map_server]: Creating
+[map_server-5] [INFO] [1797525223.426970583] [map_server]: Configuring
+[map_server-5] [INFO] [1797525223.427020097] [map_io]: Loading yaml file: /home/andreu/Escritorio/github/Proyectos3-G06/Sprint4/install/eurobot_gazebo/share/eurobot_gazebo/maps/eurobot.yaml
+[map_server-5] [INFO] [1797525223.427563394] [map_io]: resolution: 0.01
+[map_server-5] [INFO] [1797525223.427577180] [map_io]: origin[0]: -0.05
+[map_server-5] [INFO] [1797525223.427583532] [map_io]: origin[1]: -0.05
+[map_server-5] [INFO] [1797525223.427588541] [map_io]: origin[2]: 0
+[map_server-5] [INFO] [1797525223.427594022] [map_io]: free_thresh: 0.25
+[map_server-5] [INFO] [1797525223.427599142] [map_io]: occupied_thresh: 0.65
+[map_server-5] [INFO] [1797525223.427607097] [map_io]: mode: trinary
+[map_server-5] [INFO] [1797525223.427618459] [map_io]: negate: 0
+[map_server-5] [INFO] [1797525223.437936742] [map_io]: Loading image_file: /home/andreu/Escritorio/github/Proyectos3-G06/Sprint4/install/eurobot_gazebo/share/eurobot_gazebo/maps/eurobot.pgm
+[controller_server-8] [INFO] [1797525223.442603203] [local_costmap.local_costmap]: 
+[controller_server-8] 	local_costmap lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1797525223.443777694] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1797525223.443904456] [bt_navigator]: Creating
+[waypoint_follower-13] [INFO] [1797525223.444069931] [waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1797525223.444463833] [local_costmap.local_costmap]: Creating Costmap
+[map_server-5] [INFO] [1797525223.447274093] [map_io]: Read map /home/andreu/Escritorio/github/Proyectos3-G06/Sprint4/install/eurobot_gazebo/share/eurobot_gazebo/maps/eurobot.pgm: 310 X 210 map @ 0.01 m/cell
+[waypoint_follower-13] [INFO] [1797525223.451704856] [waypoint_follower]: Creating
+[planner_server-10] [INFO] [1797525223.457031497] [global_costmap.global_costmap]: 
+[planner_server-10] 	global_costmap lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1797525223.457616443] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1797525223.461563913] [lifecycle_manager_map]: [34m[1mActivating map_server[0m[0m
+[map_server-5] [INFO] [1797525223.461870798] [map_server]: Activating
+[map_server-5] [INFO] [1797525223.462134521] [map_server]: Creating bond (map_server) to lifecycle manager.
+[behavior_server-11] [INFO] [1797525223.462723475] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1797525223.570282534] [lifecycle_manager_map]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1797525223.570331036] [lifecycle_manager_map]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1797525223.570342168] [lifecycle_manager_map]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-15] [INFO] [1797525223.740398536] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-15] [INFO] [1797525223.740473589] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-8] [INFO] [1797525223.742577513] [controller_server]: Configuring controller interface
+[controller_server-8] [INFO] [1797525223.742981934] [controller_server]: getting goal checker plugins..
+[controller_server-8] [INFO] [1797525223.743094960] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-8] [INFO] [1797525223.743142511] [local_costmap.local_costmap]: Configuring
+[rviz2-16] [INFO] [1797525223.746886573] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-16] [INFO] [1797525223.747431212] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[controller_server-8] [INFO] [1797525223.757647260] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-8] [INFO] [1797525223.767368464] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-8] [INFO] [1797525223.768697469] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-8] [INFO] [1797525223.768726815] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-8] [INFO] [1797525223.769189648] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-8] [INFO] [1797525223.779158134] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-8] [INFO] [1797525223.780615294] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-8] [INFO] [1797525223.783060498] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 310 X 210 at 0.010000 m/pix
+[controller_server-8] [INFO] [1797525223.784351962] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-8] [INFO] [1797525223.785837535] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-8] [INFO] [1797525223.790376825] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-15] [INFO] [1797525223.795890723] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-9] [INFO] [1797525223.796077178] [smoother_server]: Configuring smoother server
+[smoother_server-9] [INFO] [1797525223.802852393] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-9] [INFO] [1797525223.803221537] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-15] [INFO] [1797525223.807361314] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-10] [INFO] [1797525223.807541508] [planner_server]: Configuring
+[planner_server-10] [INFO] [1797525223.807570313] [global_costmap.global_costmap]: Configuring
+[planner_server-10] [INFO] [1797525223.811527231] [global_costmap.global_costmap]: Using plugin "static_layer"
+[rviz2-16] [INFO] [1797525223.814131839] [rviz2]: Stereo is NOT SUPPORTED
+[planner_server-10] [INFO] [1797525223.814390944] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-10] [INFO] [1797525223.815823707] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-10] [INFO] [1797525223.815863713] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-10] [INFO] [1797525223.819430457] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-10] [INFO] [1797525223.848751871] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-10] [INFO] [1797525223.848792819] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1797525223.849565052] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 310 X 210 at 0.010000 m/pix
+[planner_server-10] [INFO] [1797525223.850888777] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-15] [INFO] [1797525223.863932148] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1797525223.864306913] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1797525223.875510635] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-11] [INFO] [1797525223.876934081] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1797525223.880507808] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-11] [INFO] [1797525223.881880576] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1797525223.884856964] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-11] [INFO] [1797525223.886390840] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1797525223.889504210] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-11] [INFO] [1797525223.895686683] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1797525223.901612657] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-11] [INFO] [1797525223.903726039] [behavior_server]: Configuring wait
+[lifecycle_manager-15] [INFO] [1797525223.908898496] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1797525223.909319900] [bt_navigator]: Configuring
+[lifecycle_manager-15] [INFO] [1797525224.022179495] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1797525224.022417148] [waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1797525224.042501746] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-15] [INFO] [1797525224.046497750] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1797525224.046764799] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-15] [INFO] [1797525224.063131995] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-8] [INFO] [1797525224.066912537] [controller_server]: Activating
+[controller_server-8] [INFO] [1797525224.066958956] [local_costmap.local_costmap]: Activating
+[controller_server-8] [INFO] [1797525224.066975377] [local_costmap.local_costmap]: Checking transform
+[controller_server-8] [INFO] [1797525224.067101898] [local_costmap.local_costmap]: start
+[controller_server-8] [INFO] [1797525224.117221557] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-8] [INFO] [1797525224.117281421] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[rviz2-16] [INFO] [1797525224.215737297] [rviz2]: Trying to create a map of size 310 x 210 using 1 swatches
+[rviz2-16] [INFO] [1797525224.216147499] [rviz2]: Trying to create a map of size 100 x 100 using 1 swatches
+[rviz2-16] [ERROR] [1797525224.217321379] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-16] active samplers with a different type refer to the same texture image unit
+[lifecycle_manager-15] [INFO] [1797525224.223467875] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-15] [INFO] [1797525224.223522129] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-9] [INFO] [1797525224.223871375] [smoother_server]: Activating
+[smoother_server-9] [INFO] [1797525224.223915629] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1797525224.334156098] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-15] [INFO] [1797525224.334201645] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-10] [INFO] [1797525224.334484133] [planner_server]: Activating
+[planner_server-10] [INFO] [1797525224.334532185] [global_costmap.global_costmap]: Activating
+[planner_server-10] [INFO] [1797525224.334547214] [global_costmap.global_costmap]: Checking transform
+[planner_server-10] [INFO] [1797525224.334663566] [global_costmap.global_costmap]: start
+[rviz2-16] [INFO] [1797525224.347896932] [rviz2]: Trying to create a map of size 310 x 210 using 1 swatches
+[planner_server-10] [INFO] [1797525224.384787363] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1797525224.385924202] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1797525224.497741708] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-15] [INFO] [1797525224.497792275] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1797525224.498116754] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1797525224.498148194] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1797525224.498163202] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1797525224.498172680] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1797525224.498182038] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1797525224.498191687] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1797525224.498204762] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1797525224.613573033] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-15] [INFO] [1797525224.613637616] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1797525224.614014405] [bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1797525224.696335518] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1797525224.811611142] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-15] [INFO] [1797525224.811758673] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1797525224.814355107] [waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1797525224.814445089] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1797525224.920928048] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-15] [INFO] [1797525224.921026326] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1797525224.921445515] [velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1797525224.921514387] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-15] [INFO] [1797525225.032694434] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-15] [INFO] [1797525225.032769277] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-15] [INFO] [1797525225.032785177] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [python3-17]: process started with pid [7663]
+[bt_navigator-12] [INFO] [1797525239.462652584] [bt_navigator]: Begin navigating from current location (1.50, 1.00) to (0.60, 0.60)
+[controller_server-8] [INFO] [1797525239.484233789] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1797525239.484312911] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-8] [INFO] [1797525240.535321848] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525241.585792632] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525242.584453639] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525243.634454918] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525244.634461676] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525245.684450732] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525246.434631627] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1797525246.473661636] [bt_navigator]: Goal succeeded
+[python3-17] (0.6, 0.6) alcanzado
+[bt_navigator-12] [INFO] [1797525246.474883792] [bt_navigator]: Begin navigating from current location (0.64, 0.62) to (0.60, 1.40)
+[controller_server-8] [INFO] [1797525246.495471713] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1797525247.545764290] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525248.547105101] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525249.598096414] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525250.647157066] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525251.645675711] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525252.695592785] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525253.697077147] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525254.495760354] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1797525254.538202445] [bt_navigator]: Goal succeeded
+[python3-17] (0.6, 1.4) alcanzado
+[bt_navigator-12] [INFO] [1797525254.544313785] [bt_navigator]: Begin navigating from current location (0.60, 1.35) to (2.40, 1.40)
+[controller_server-8] [INFO] [1797525254.567181370] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1797525255.617752956] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525256.667398064] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525257.667413496] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525258.718121756] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525259.717387413] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525260.769136233] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525261.770077098] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525262.818091922] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525263.817387893] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525264.867397106] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525265.867390267] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525266.917688848] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525267.367617842] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1797525267.404650924] [bt_navigator]: Goal succeeded
+[python3-17] (2.4, 1.4) alcanzado
+[bt_navigator-12] [INFO] [1797525267.405842996] [bt_navigator]: Begin navigating from current location (2.35, 1.40) to (2.40, 0.60)
+[controller_server-8] [INFO] [1797525267.426338075] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1797525268.476456233] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525269.476460974] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525270.526472438] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525271.526456205] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1797525271.620248645] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1797525272.576459726] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525273.626456557] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525274.626457491] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1797525275.276219122] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1797525275.326635328] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1797525275.366093726] [bt_navigator]: Goal succeeded
+[python3-17] (2.4, 0.6) alcanzado
+[bt_navigator-12] [INFO] [1797525275.367100925] [bt_navigator]: Begin navigating from current location (2.40, 0.63) to (1.50, 1.00)
+[controller_server-8] [INFO] [1797525275.387981760] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1797525276.438172713] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525277.488177464] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525278.488238553] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1797525279.487219755] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1797525279.538167288] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525280.538463906] [controller_server]: Passing new path to controller.
+[bt_navigator-12] [WARN] [1797525280.968290445] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-8] [INFO] [1797525281.588167102] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525282.638167084] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525283.638455018] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1797525284.538412123] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1797525284.577637877] [bt_navigator]: Goal succeeded
+[python3-17] (1.5, 1.0) alcanzado
+[INFO] [python3-17]: process has finished cleanly [pid 7663]
