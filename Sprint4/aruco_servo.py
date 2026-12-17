@@ -17,7 +17,7 @@ K_W = 0.5          # ganancia de giro en el sitio
 K_W_AVANCE = 0.2   # ganancia de giro mientras avanza (mas suave)
 K_V = 0.001        # ganancia de avance (m/s por pixel)
 W_MAX = 0.3        # rad/s
-V_MAX = 0.08       # m/s
+V_MAX = 0.20       # m/s
 UMBRAL = 20        # px: distancia para dar el objetivo por alcanzado
 
 # Angulos (rad)
