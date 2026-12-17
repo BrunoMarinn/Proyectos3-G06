@@ -123,9 +123,9 @@ controller_server:
       regulated_linear_scaling_min_speed: 0.06
       # Gira en el sitio para encarar el camino y para la orientación final
       use_rotate_to_heading: true
-      rotate_to_heading_angular_vel: 0.6
+      rotate_to_heading_angular_vel: 0.7
       rotate_to_heading_min_angle: 0.5
-      max_angular_accel: 2.0
+      max_angular_accel: 10.0   # real: si no, el giro arranca por debajo del minimo del JetBot y va a tirones
       allow_reversing: false
       max_robot_pose_search_dist: 10.0
       use_interpolation: true
@@ -241,8 +241,8 @@ velocity_smoother:
     feedback: "OPEN_LOOP"
     max_velocity: [0.15, 0.0, 0.8]
     min_velocity: [-0.15, 0.0, -0.8]
-    max_accel: [0.5, 0.0, 1.5]
-    max_decel: [-0.5, 0.0, -1.5]
+    max_accel: [0.5, 0.0, 4.0]
+    max_decel: [-0.5, 0.0, -4.0]
     odom_topic: "/robot6/wheel/odometry"
     odom_duration: 0.1
     deadband_velocity: [0.0, 0.0, 0.0]
